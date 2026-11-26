@@ -1,2 +1,12 @@
 .next
 node_modules
+.git
+.husky
+.github
+screenshots
+*.md
+.dockerignore
+docker-compose.yml
+dockerfile
+.env
+.env.*
