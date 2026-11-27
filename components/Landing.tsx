@@ -1,13 +1,14 @@
+import { MediaType } from "@/lib/types";
 import ContentSection from "./ContentSection";
 import Header from "./Header";
 import NavbarScroll from "./NavbarScroll";
 
-const Landing = () => {
+const Landing = ({ mediaType }: { mediaType: MediaType }) => {
   return (
     <div>
-      <Header />
-      <NavbarScroll />
-      <ContentSection />
+      <Header mediaType={mediaType} />
+      <NavbarScroll mediaType={mediaType} />
+      <ContentSection mediaType={mediaType} />
     </div>
   );
 };

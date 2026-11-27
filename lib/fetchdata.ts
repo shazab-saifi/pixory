@@ -1,10 +1,12 @@
+import type { MediaType } from "./types";
+
 export const fetchData = async ({
   pageParam,
-  currentOption,
+  mediaType,
   query,
 }: {
   pageParam?: number;
-  currentOption: string;
+  mediaType: MediaType;
   query?: string;
 }) => {
   let data = [];
@@ -14,10 +16,14 @@ export const fetchData = async ({
 
     if (query) {
       response = await fetch(
-        `/api/${currentOption === "photos" ? "photoSearch" : "videoSearch"}?query=${query}&page=${pageParam}`
+        `/api/${mediaType === "photos" ? "photoSearch" : "videoSearch"}?query=${encodeURIComponent(query)}&page=${pageParam}`
       );
     } else {
-      response = await fetch(`/api/${currentOption}?page=${pageParam}`);
+      response = await fetch(`/api/${mediaType}?page=${pageParam}`);
+    }
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
     }
 
     data = await response.json();

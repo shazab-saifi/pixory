@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const res = await axios.get(
-      `https://api.pexels.com/videos/search?query=${query}&per_page=10&page=${pageParam}`,
+      `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&per_page=10&page=${pageParam}`,
       {
         headers: {
           Authorization: process.env.PEXELS_API_KEY,

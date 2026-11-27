@@ -9,20 +9,22 @@ import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { fetchCollection, isTouchDevice } from "@/lib/utils";
-import { Collection } from "@/lib/types";
-import { useOptionsToggle, useSearchOptions } from "@/lib/store";
+import { Collection, MediaType } from "@/lib/types";
 
 type RecentSearchesProps = {
   isFocused: boolean;
   isNewSearch: boolean;
+  mediaType: MediaType;
 };
 
-const RecentSearches = ({ isFocused, isNewSearch }: RecentSearchesProps) => {
+const RecentSearches = ({
+  isFocused,
+  isNewSearch,
+  mediaType,
+}: RecentSearchesProps) => {
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const { status } = useSession();
   const router = useRouter();
-  const { currentSearchOption } = useSearchOptions();
-  const { setToVideos, setToPhotos } = useOptionsToggle();
 
   const { data: collections } = useQuery({
     queryKey: ["collections"],
@@ -54,15 +56,9 @@ const RecentSearches = ({ isFocused, isNewSearch }: RecentSearchesProps) => {
 
   const handleRecentSearchClick = useCallback(
     (s: string) => {
-      if (currentSearchOption === "photos") {
-        setToPhotos();
-      } else {
-        setToVideos();
-      }
-
-      router.push(`/search?query=${encodeURIComponent(s)}`);
+      router.push(`/search?query=${encodeURIComponent(s)}&type=${mediaType}`);
     },
-    [router, currentSearchOption, setToPhotos, setToVideos]
+    [router, mediaType]
   );
 
   const recentSearchesSection = useMemo(() => {

@@ -21,6 +21,8 @@ export interface PhotoType {
   };
 }
 
+export type MediaType = "photos" | "videos";
+
 export interface VideoData {
   id: number;
   width: number;

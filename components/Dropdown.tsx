@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchOptions } from "@/lib/store";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -12,6 +11,8 @@ const Dropdown = ({
   isHovered,
   forSearch,
   pointerEventsNone = false,
+  onSelectPhotos,
+  onSelectVideos,
 }: {
   icon1: React.ElementType;
   icon2: React.ElementType;
@@ -20,9 +21,10 @@ const Dropdown = ({
   forSearch: boolean;
   isHovered: boolean;
   pointerEventsNone?: boolean;
+  onSelectPhotos?: () => void;
+  onSelectVideos?: () => void;
 }) => {
   const router = useRouter();
-  const { setSearchToPhotos, setSearchToVideos } = useSearchOptions();
 
   return (
     <div
@@ -41,7 +43,7 @@ const Dropdown = ({
           className="flex w-full cursor-pointer items-center gap-2 rounded-md p-2 text-neutral-600 transition-colors hover:bg-gray-100 hover:text-black"
           onClick={() => {
             if (forSearch) {
-              setSearchToPhotos();
+              onSelectPhotos?.();
             } else {
               router.push("/profile");
             }
@@ -54,7 +56,7 @@ const Dropdown = ({
           className="flex w-full cursor-pointer items-center gap-2 rounded-md p-2 text-neutral-600 transition-colors hover:bg-gray-100 hover:text-black"
           onClick={() => {
             if (forSearch) {
-              setSearchToVideos();
+              onSelectVideos?.();
             } else {
               signOut({ callbackUrl: "/" });
             }

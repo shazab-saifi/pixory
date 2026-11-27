@@ -2,8 +2,9 @@ import { getHeroImage } from "@/lib/getHeroImage";
 import HeroSection from "./HeroSection";
 import Navbar from "./Navbar/Navbar";
 import Image from "next/image";
+import { MediaType } from "@/lib/types";
 
-const Header = async () => {
+const Header = async ({ mediaType }: { mediaType: MediaType }) => {
   const { imageUrl } = await getHeroImage();
 
   return (
@@ -17,7 +18,7 @@ const Header = async () => {
       />
       <div className="absolute top-0 left-0 z-0 h-full w-full bg-black/40"></div>
       <Navbar />
-      <HeroSection />
+      <HeroSection mediaType={mediaType} />
     </div>
   );
 };

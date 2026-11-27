@@ -1,16 +1,10 @@
-"use client";
-
-import { useOptionsToggle } from "@/lib/store";
+import { MediaType } from "@/lib/types";
 import PhotosSection from "./PhotosSection";
 import VideosSection from "./VideosSection";
 
-const ContentSection = () => {
-  const { currentOption } = useOptionsToggle();
-
+const ContentSection = ({ mediaType }: { mediaType: MediaType }) => {
   return (
-    <div>
-      {currentOption === "photos" ? <PhotosSection /> : <VideosSection />}
-    </div>
+    <div>{mediaType === "photos" ? <PhotosSection /> : <VideosSection />}</div>
   );
 };
 

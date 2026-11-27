@@ -11,30 +11,32 @@ import {
 } from "lucide-react";
 import { useRef, useState, useCallback, useMemo, useEffect } from "react";
 import { cn, isTouchDevice } from "@/lib/utils";
-import { useOptionsToggle, useSearchOptions } from "@/lib/store";
+import { MediaType } from "@/lib/types";
 import RecentSearches from "./RecentSearches";
 import { toast } from "sonner";
 import { useOutside } from "@/hooks/useOutside";
 import { useRouter } from "next/navigation";
 
-const capitalizeInput = (input: string) =>
-  input.length > 0 ? input[0].toUpperCase() + input.slice(1).toLowerCase() : "";
-
 const SearchBar = ({
   className,
   inputClassName,
+  initialMediaType = "photos",
 }: {
   className?: string;
   inputClassName?: string;
+  initialMediaType?: MediaType;
 }) => {
   const [inputValue, setInputValue] = useState<string>("");
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isHovered, setIsHovered] = useState<boolean>(false);
-  const { currentSearchOption } = useSearchOptions();
+  const [mediaType, setMediaType] = useState<MediaType>(initialMediaType);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [isNewSearch, setIsNewSearch] = useState<boolean>(false);
-  const { setToVideos, setToPhotos } = useOptionsToggle();
+
+  useEffect(() => {
+    setMediaType(initialMediaType);
+  }, [initialMediaType]);
 
   const ref = useOutside(
     useCallback(() => {
@@ -63,7 +65,7 @@ const SearchBar = ({
     inputRef.current?.focus();
   }, []);
 
-  const finalInput = useMemo(() => capitalizeInput(inputValue), [inputValue]);
+  const finalInput = inputValue;
 
   const handleOnClick = useCallback(() => {
     if (finalInput.length === 0) {
@@ -90,15 +92,12 @@ const SearchBar = ({
         : [...recentSearches, finalInput];
 
     localStorage.setItem("recentSearches", JSON.stringify(updated));
-    router.push(`/search?query=${finalInput}`);
-    if (currentSearchOption === "photos") {
-      setToPhotos();
-    } else {
-      setToVideos();
-    }
+    router.push(
+      `/search?query=${encodeURIComponent(finalInput)}&type=${mediaType}`
+    );
     setIsFocused(false);
     setIsNewSearch(true);
-  }, [finalInput, router, currentSearchOption, setToPhotos, setToVideos]);
+  }, [finalInput, router, mediaType]);
 
   const handleEnterKey = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -124,6 +123,8 @@ const SearchBar = ({
       forSearch: true,
       isHovered,
       pointerEventsNone: !isHovered,
+      onSelectPhotos: () => setMediaType("photos"),
+      onSelectVideos: () => setMediaType("videos"),
     }),
     [isHovered]
   );
@@ -152,7 +153,7 @@ const SearchBar = ({
           type="button"
           className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-3 hover:bg-neutral-200"
         >
-          {currentSearchOption === "photos" ? (
+          {mediaType === "photos" ? (
             <div className="flex items-center gap-2">
               <Images size={20} className="text-neutral-400" />
               <span className="hidden text-neutral-800 md:block">Photos</span>
@@ -223,7 +224,11 @@ const SearchBar = ({
       >
         <Search size={20} className="opacity-80" />
       </button>
-      <RecentSearches isFocused={isFocused} isNewSearch={isNewSearch} />
+      <RecentSearches
+        isFocused={isFocused}
+        isNewSearch={isNewSearch}
+        mediaType={mediaType}
+      />
     </div>
   );
 };

@@ -11,7 +11,7 @@ const BentoCard = ({
 }) => {
   return (
     <Link
-      href={`/search?query=${label.toLowerCase()}`}
+      href={`/search?query=${encodeURIComponent(label.toLowerCase())}&type=photos`}
       className={`group relative cursor-pointer overflow-hidden rounded-xl ${spanCols ? "col-span-2" : ""}`}
     >
       <div

@@ -1,6 +1,7 @@
 import SearchBar from "./SearchBar";
+import { MediaType } from "@/lib/types";
 
-const HeroSection = () => {
+const HeroSection = ({ mediaType }: { mediaType: MediaType }) => {
   return (
     <div className="relative flex w-full items-center justify-center px-4 py-32 sm:px-20 md:px-40">
       <div className="flex w-full flex-col items-center justify-center space-y-8 md:max-w-[650px]">
@@ -9,7 +10,7 @@ const HeroSection = () => {
             Stunning Free Photos & Videos for Every Creative Need
           </h2>
         </div>
-        <SearchBar />
+        <SearchBar initialMediaType={mediaType} />
       </div>
       <span className="text-shadow absolute right-4 bottom-4 text-[10px] text-white/70 sm:text-sm md:font-semibold">
         Media provided by

@@ -3,15 +3,15 @@
 import Image from "next/image";
 import SearchBar from "../SearchBar";
 import { pixory } from "@/lib/import";
-import { useState, ChangeEvent } from "react";
+import { useState, ChangeEvent, useEffect } from "react";
 import { ChevronDown, Images, Menu, PlayCircle, Search, X } from "lucide-react";
 import Sidebar from "../Sidebar";
 import Dropdown from "../Dropdown";
 import Navigation from "./Navigation";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { isTouchDevice } from "@/lib/utils";
-import { useOptionsToggle, useSearchOptions } from "@/lib/store";
+import { MediaType } from "@/lib/types";
 
 const Navbar2 = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,19 +20,22 @@ const Navbar2 = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const router = useRouter();
-  const { currentSearchOption } = useSearchOptions();
-  const { setToPhotos, setToVideos } = useOptionsToggle();
+  const searchParams = useSearchParams();
+  const mediaType: MediaType =
+    searchParams.get("type") === "videos" ? "videos" : "photos";
+  const [mobileMediaType, setMobileMediaType] = useState<MediaType>(mediaType);
+
+  useEffect(() => {
+    setMobileMediaType(mediaType);
+  }, [mediaType]);
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) =>
     setInputValue(e.target.value);
 
   const handleOnClick = () => {
-    router.push(`/search?query=${inputValue}`);
-    if (currentSearchOption === "photos") {
-      setToPhotos();
-    } else {
-      setToVideos();
-    }
+    router.push(
+      `/search?query=${encodeURIComponent(inputValue)}&type=${mobileMediaType}`
+    );
   };
 
   return (
@@ -50,6 +53,7 @@ const Navbar2 = () => {
             <SearchBar
               inputClassName="2xl:w-[20vw] xl:w-[18vw]"
               className="hidden gap-2 xl:flex"
+              initialMediaType={mediaType}
             />
           </div>
           <Navigation
@@ -83,7 +87,7 @@ const Navbar2 = () => {
               className="relative flex flex-col"
             >
               <button className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-3 hover:bg-neutral-200">
-                {currentSearchOption === "photos" ? (
+                {mobileMediaType === "photos" ? (
                   <div className="flex items-center gap-2">
                     <Images size={20} className="text-neutral-400" />
                     <span className="hidden text-neutral-800 md:block">
@@ -109,6 +113,8 @@ const Navbar2 = () => {
                 icon2={PlayCircle}
                 forSearch={true}
                 isHovered={isHovered}
+                onSelectPhotos={() => setMobileMediaType("photos")}
+                onSelectVideos={() => setMobileMediaType("videos")}
               />
             </div>
             <input

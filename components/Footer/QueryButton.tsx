@@ -14,7 +14,9 @@ const QueryButton = ({
 
   return (
     <Button
-      onClick={() => router.push(`/search?query=${query}`)}
+      onClick={() =>
+        router.push(`/search?query=${encodeURIComponent(query)}&type=photos`)
+      }
       variant="secondary"
       className="border shadow-none"
     >

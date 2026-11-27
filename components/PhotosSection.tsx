@@ -6,21 +6,16 @@ import Masonry from "react-masonry-css";
 import { PhotoType } from "@/lib/types";
 import useIntersection from "@/hooks/useIntersection";
 import { fetchData } from "@/lib/fetchdata";
-import { useOptionsToggle, useThanksDialog } from "@/lib/store";
+import { useThanksDialog } from "@/lib/store";
 import MediaCard from "./MediaCard";
 import { useOverflowHidden } from "@/hooks/useOverflowHidden";
 import ThanksDialog from "./ThanksDialog";
 import SkeletonLoading from "./SkeletonLoading";
 
-interface PhotoId {
-  id: number;
-}
-
 const PhotosSection = ({ query }: { query?: string }) => {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const photoIdsRef = useRef<PhotoId[]>([]);
+  const photoIdsRef = useRef<{ id: number }[]>([]);
   const [uniquePhotos, setUniquePhotos] = useState<PhotoType[]>([]);
-  const { currentOption } = useOptionsToggle();
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoType | null>(null);
   const { activeThanksDialog, thanksDialogIn, dialogData } = useThanksDialog();
@@ -35,9 +30,9 @@ const PhotosSection = ({ query }: { query?: string }) => {
     isFetchingNextPage,
     isLoading,
   } = useInfiniteQuery({
-    queryKey: ["photos", query, currentOption],
+    queryKey: ["photos", query],
     queryFn: ({ pageParam = 1 }) => {
-      return fetchData({ pageParam, currentOption, query });
+      return fetchData({ pageParam, mediaType: "photos", query });
     },
     initialPageParam: 1,
     getNextPageParam: (lastPage) => lastPage.nextPage,
@@ -117,12 +112,14 @@ const PhotosSection = ({ query }: { query?: string }) => {
   if (error) return <div>Error loading photos: {(error as Error).message}</div>;
   if (isLoading) return <SkeletonLoading str="Photos" />;
 
-  if (data === undefined || data.pages[0].nextPage === null)
+  const firstPagePhotos = data?.pages[0]?.data?.photos ?? [];
+
+  if (firstPagePhotos.length === 0)
     return (
       <div className="mt-20 flex min-w-full items-center justify-center">
-        <span className="text-lg font-semibold">
-          Failed to fetch videos <br />
-          Please refresh the page to try again
+        <span className="text-center text-lg font-semibold">
+          {query ? `No results for “${query}”.` : "No photos found."} <br />
+          Try a different search.
         </span>
       </div>
     );

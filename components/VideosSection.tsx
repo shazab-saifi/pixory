@@ -5,7 +5,7 @@ import { VideoData } from "@/lib/types";
 import useIntersection from "@/hooks/useIntersection";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchData } from "@/lib/fetchdata";
-import { useOptionsToggle, useThanksDialog } from "@/lib/store";
+import { useThanksDialog } from "@/lib/store";
 import Masonry from "react-masonry-css";
 import MediaCard from "./MediaCard";
 import { useOverflowHidden } from "@/hooks/useOverflowHidden";
@@ -16,7 +16,6 @@ import Button from "./Button";
 
 const VideosSection = ({ query }: { query?: string }) => {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const { currentOption } = useOptionsToggle();
   const [isVideoOpen, setIsVideoOpen] = useState<boolean>(false);
   const [selectedVideo, setSelectedVideo] = useState<VideoData | null>(null);
   const [hdVideo, setHdVideo] = useState<string>();
@@ -36,7 +35,7 @@ const VideosSection = ({ query }: { query?: string }) => {
   } = useInfiniteQuery({
     queryKey: ["videos", query],
     queryFn: ({ pageParam = 1 }) => {
-      return fetchData({ pageParam, currentOption, query });
+      return fetchData({ pageParam, mediaType: "videos", query });
     },
     initialPageParam: 1,
     getNextPageParam: (lastPage) => lastPage.nextPage,
@@ -86,6 +85,18 @@ const VideosSection = ({ query }: { query?: string }) => {
         >
           Retry
         </Button>
+      </div>
+    );
+
+  const firstPageVideos = data?.pages[0]?.data?.videos ?? [];
+
+  if (firstPageVideos.length === 0)
+    return (
+      <div className="mt-20 flex min-w-full items-center justify-center">
+        <span className="text-center text-lg font-semibold">
+          {query ? `No results for “${query}”.` : "No videos found."} <br />
+          Try a different search.
+        </span>
       </div>
     );
 

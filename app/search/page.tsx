@@ -4,7 +4,7 @@ import SearchPageClient from "./SearchPageClient";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ query?: string }>;
+  searchParams: Promise<{ query?: string; type?: string }>;
 }): Promise<Metadata> {
   const query = (await searchParams).query;
 
