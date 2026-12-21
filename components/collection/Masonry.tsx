@@ -106,6 +106,7 @@ const Masonry = ({ collection }: { collection: Collection }) => {
               <MediaCard
                 ownerName={selectedMedia.data.photographer}
                 ownerUrl={selectedMedia.data.photographerUrl}
+                mediaId={selectedMedia.data.id}
                 src={{
                   original: selectedMedia.data.original,
                   large: selectedMedia.data.large,
@@ -123,6 +124,7 @@ const Masonry = ({ collection }: { collection: Collection }) => {
               <MediaCard
                 ownerName={selectedMedia.data.videographer}
                 ownerUrl={selectedMedia.data.videographerUrl}
+                mediaId={selectedMedia.data.id}
                 src={selectedMedia.data.videoFiles.map((file) => {
                   return {
                     file_type: file.fileType,

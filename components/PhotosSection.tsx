@@ -1,3 +1,5 @@
+"use client";
+
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import PhotoPreviewCard from "./PhotoPreviewCard";
@@ -140,6 +142,7 @@ const PhotosSection = ({ query }: { query?: string }) => {
             <MediaCard
               ownerName={selectedPhoto?.photographer ?? ""}
               ownerUrl={selectedPhoto?.photographer_url ?? ""}
+              mediaId={selectedPhoto?.id ?? 0}
               src={selectedPhoto?.src}
               isVideo={false}
               Url={selectedPhoto?.src.large ?? ""}

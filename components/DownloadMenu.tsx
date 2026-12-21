@@ -1,15 +1,32 @@
 import { useOutside } from "@/hooks/useOutside";
 import { useThanksDialog } from "@/lib/store";
 import { PhotoURLsTypes, VideoFile } from "@/lib/types";
-import { handleDownload } from "@/lib/utils";
+import { createDownloadFilename, handleDownload } from "@/lib/utils";
 import { ChevronDown, Check } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const DownloadMenu = ({ src }: { src: PhotoURLsTypes | VideoFile[] }) => {
+const DownloadMenu = ({
+  src,
+  mediaId,
+  creatorName,
+}: {
+  src: PhotoURLsTypes | VideoFile[];
+  mediaId: number;
+  creatorName: string;
+}) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedSize, setSelectedSize] = useState<string>();
+  const defaultSize = Array.isArray(src)
+    ? src.find((file) => file.quality === "hd")?.quality || src[0]?.quality
+    : "Large";
+  const [selectedSize, setSelectedSize] = useState<string | undefined>(
+    defaultSize
+  );
   const ref = useOutside(() => setIsOpen(false), isOpen);
   const showThanksDialog = useThanksDialog((s) => s.showThanksDialog);
+
+  useEffect(() => {
+    setSelectedSize(defaultSize);
+  }, [defaultSize]);
 
   const openThanks = () => {
     const section = Array.isArray(src) ? "videoSection" : "photoSection";
@@ -86,7 +103,15 @@ const DownloadMenu = ({ src }: { src: PhotoURLsTypes | VideoFile[] }) => {
       }
     }
 
-    handleDownload({ url: Url, onStart: openThanks });
+    handleDownload({
+      url: Url,
+      filename: createDownloadFilename({
+        id: mediaId,
+        creatorName,
+        isVideo: Array.isArray(src),
+      }),
+      onStart: openThanks,
+    });
   };
 
   const dropdownItems = Array.isArray(src)

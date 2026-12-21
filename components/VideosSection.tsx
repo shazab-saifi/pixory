@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
 import VideoPreviewCard from "./VideoPreviewCard";
 import Spinner from "./Spinner";
@@ -159,6 +161,7 @@ const VideosSection = ({ query }: { query?: string }) => {
             <MediaCard
               ownerName={selectedVideo?.user.name ?? ""}
               ownerUrl={selectedVideo?.user.url ?? ""}
+              mediaId={selectedVideo?.id ?? 0}
               src={selectedVideo?.video_files}
               isVideo
               Url={hdVideo ?? ""}

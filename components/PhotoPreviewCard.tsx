@@ -5,7 +5,7 @@ import { Bookmark, Download } from "lucide-react";
 import Button from "./Button";
 import Image from "next/image";
 import Link from "next/link";
-import { handleDownload } from "@/lib/utils";
+import { createDownloadFilename, handleDownload } from "@/lib/utils";
 import BookmarkDialog from "./BookmarkDialog";
 import { useOutside } from "@/hooks/useOutside";
 import { CollectionPhoto } from "@/lib/types";
@@ -30,7 +30,8 @@ const PhotoPreviewCard = ({
     <>
       <div
         onClick={onClick}
-        className={`relative w-[${photo.width}px] h-[${photo.height}px] group overflow-hidden rounded-xl transition-transform hover:scale-98 lg:rounded-2xl`}
+        className="group relative w-full overflow-hidden rounded-xl transition-transform hover:scale-98 lg:rounded-2xl"
+        style={{ aspectRatio: photo.width / photo.height }}
       >
         <Image
           className="z-0 h-full w-full object-cover"
@@ -73,6 +74,10 @@ const PhotoPreviewCard = ({
                 e.stopPropagation();
                 handleDownload({
                   url: photo.original,
+                  filename: createDownloadFilename({
+                    id: photo.id,
+                    creatorName: photo.photographer,
+                  }),
                   onStart: () =>
                     showThanksDialog("photoPreview", {
                       url: photo.original,
@@ -92,6 +97,10 @@ const PhotoPreviewCard = ({
                 e.stopPropagation();
                 handleDownload({
                   url: photo.original,
+                  filename: createDownloadFilename({
+                    id: photo.id,
+                    creatorName: photo.photographer,
+                  }),
                   onStart: () =>
                     showThanksDialog("photoPreview", {
                       url: photo.original,

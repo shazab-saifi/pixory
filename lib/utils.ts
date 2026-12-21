@@ -6,22 +6,42 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function createDownloadFilename({
+  id,
+  creatorName,
+  isVideo = false,
+}: {
+  id: number;
+  creatorName: string;
+  isVideo?: boolean;
+}) {
+  const safeCreatorName =
+    creatorName
+      .trim()
+      .replace(/[<>:"/\\|?*\u0000-\u001F]/g, "-")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "creator";
+
+  return `pixory-${id}-${safeCreatorName}.${isVideo ? "mp4" : "jpg"}`;
+}
+
 export async function handleDownload({
   url,
+  filename,
   onStart,
 }: {
   url: string;
+  filename?: string;
   onStart?: () => void;
 }) {
   const data = await fetch(url);
   const blob = await data.blob();
   const dataURL = URL.createObjectURL(blob);
 
-  const hostname = new URL(url).hostname;
-
   const link = document.createElement("a");
   link.href = dataURL;
-  link.download = `downloaded-${hostname === "images.pexels.com" ? "image.jpg" : "video.mp4"}`;
+  link.download = filename || "pixory-download";
   document.body.appendChild(link);
   link.click();
   onStart?.();

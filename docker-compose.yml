@@ -12,13 +12,17 @@ services:
       timeout: 5s
       retries: 5
 
-  app:
+  pixory:
     build:
-      context: ./
+      context: .
       dockerfile: dockerfile
       target: development
     env_file:
       - .env
+    environment:
+      # Compose Watch writes files into the container; polling lets Next detect
+      # those synchronized writes reliably and apply Fast Refresh.
+      WATCHPACK_POLLING: 300
     ports:
       - "3000:3000"
     depends_on:
@@ -27,8 +31,9 @@ services:
     develop:
       watch:
         - action: sync
-          path: ./
+          path: .
           target: /app
+          initial_sync: true
           ignore:
             - node_modules/
             - .next/

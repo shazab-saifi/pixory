@@ -5,7 +5,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Button from "./Button";
 import Link from "next/link";
 import Image from "next/image";
-import { handleDownload } from "@/lib/utils";
+import { createDownloadFilename, handleDownload } from "@/lib/utils";
 import { CollectionVideo } from "@/lib/types";
 import BookmarkDialog from "./BookmarkDialog";
 import { useOutside } from "@/hooks/useOutside";
@@ -106,6 +106,11 @@ const VideoPreviewCard = ({
                 e.stopPropagation();
                 handleDownload({
                   url: originalVideoUrl,
+                  filename: createDownloadFilename({
+                    id: video.id,
+                    creatorName: video.videographer,
+                    isVideo: true,
+                  }),
                   onStart: () =>
                     showThanksDialog("videoPreview", {
                       url: video.image,
@@ -124,6 +129,11 @@ const VideoPreviewCard = ({
                 e.stopPropagation();
                 handleDownload({
                   url: originalVideoUrl,
+                  filename: createDownloadFilename({
+                    id: video.id,
+                    creatorName: video.videographer,
+                    isVideo: true,
+                  }),
                   onStart: () =>
                     showThanksDialog("videoPreview", {
                       url: video.image,

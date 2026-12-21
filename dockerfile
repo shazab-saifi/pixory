@@ -4,7 +4,7 @@ ENV HUSKY=0
 
 FROM base AS deps
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+RUN bun install
 
 FROM base AS development
 ENV NODE_ENV=development

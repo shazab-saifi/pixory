@@ -10,6 +10,7 @@ import { Dialog } from "./Dialog";
 const MediaCard = ({
   ownerName,
   ownerUrl,
+  mediaId,
   src,
   Url,
   isVideo,
@@ -20,6 +21,7 @@ const MediaCard = ({
 }: {
   ownerName: string;
   ownerUrl: string;
+  mediaId: number;
   src: PhotoURLsTypes | VideoFile[];
   Url: string;
   isVideo: boolean;
@@ -43,7 +45,7 @@ const MediaCard = ({
       >
         <CloseButton handlerFn={() => setIsOpen(false)} />
         <div className="w-full md:hidden">
-          <DownloadMenu src={src} />
+          <DownloadMenu src={src} mediaId={mediaId} creatorName={ownerName} />
         </div>
         <div className="flex w-auto items-center justify-center">
           {!isVideo ? (
@@ -85,7 +87,11 @@ const MediaCard = ({
               </div>
             </div>
             <div className="hidden md:block">
-              <DownloadMenu src={src} />
+              <DownloadMenu
+                src={src}
+                mediaId={mediaId}
+                creatorName={ownerName}
+              />
             </div>
             <div className="md:hidden">
               <h3 className="text-base font-semibold">Photographer</h3>
