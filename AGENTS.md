@@ -28,6 +28,7 @@ app/                         App Router routes, layouts, and route handlers
   collection/[slug]/         Collection detail route
   search/                    Search page and client search coordinator
 components/                  Reusable UI and feature components
+  ui/                        Reusable UI primitives (for example, inputs and radio groups)
   auth/                      Authentication UI
   collection/                Collection UI
   profile/                   Profile/collection-management UI
@@ -41,6 +42,8 @@ middleware.ts                Authentication middleware (currently protects /prof
 ```
 
 Use the `@/` alias for imports rooted at the repository root, e.g. `@/components/Button` or `@/lib/types`.
+
+Place reusable, domain-agnostic UI primitives in `components/ui/`. Keep feature-specific components in their relevant feature directory or directly under `components/` when they are shared only within Pixory's product UI.
 
 ## Architecture and data flow
 

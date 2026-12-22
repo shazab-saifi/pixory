@@ -16,7 +16,8 @@ export const fetchData = async ({
 
     if (query) {
       response = await fetch(
-        `/api/${mediaType === "photos" ? "photoSearch" : "videoSearch"}?query=${encodeURIComponent(query)}&page=${pageParam}`
+        `/api/${mediaType === "photos" ? "photoSearch" : "videoSearch"}?query=${encodeURIComponent(query)}&page=${pageParam}`,
+        { next: { revalidate: 3600 } }
       );
     } else {
       response = await fetch(`/api/${mediaType}?page=${pageParam}`);

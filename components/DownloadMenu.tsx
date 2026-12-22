@@ -1,110 +1,85 @@
-import { useOutside } from "@/hooks/useOutside";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useThanksDialog } from "@/lib/store";
 import { PhotoURLsTypes, VideoFile } from "@/lib/types";
 import { createDownloadFilename, handleDownload } from "@/lib/utils";
-import { ChevronDown, Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Download } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
-const DownloadMenu = ({
-  src,
-  mediaId,
-  creatorName,
-}: {
+type DownloadOption = {
+  description: string;
+  label: string;
+  value: string;
+};
+
+type DownloadMenuProps = {
   src: PhotoURLsTypes | VideoFile[];
   mediaId: number;
   creatorName: string;
-}) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const defaultSize = Array.isArray(src)
-    ? src.find((file) => file.quality === "hd")?.quality || src[0]?.quality
-    : "Large";
-  const [selectedSize, setSelectedSize] = useState<string | undefined>(
-    defaultSize
-  );
-  const ref = useOutside(() => setIsOpen(false), isOpen);
+};
+
+const photoDownloadOptions: DownloadOption[] = [
+  { label: "Original", description: "Full resolution", value: "original" },
+  { label: "Large", description: "High-resolution image", value: "large" },
+  {
+    label: "Portrait",
+    description: "Optimized for vertical layouts",
+    value: "portrait",
+  },
+  {
+    label: "Landscape",
+    description: "Optimized for horizontal layouts",
+    value: "landscape",
+  },
+];
+
+const DownloadMenu = ({ src, mediaId, creatorName }: DownloadMenuProps) => {
+  const downloadOptions = useMemo<DownloadOption[]>(() => {
+    if (!Array.isArray(src)) return photoDownloadOptions;
+
+    return ["uhd", "hd"]
+      .map((quality) => {
+        const file = src.find((videoFile) => videoFile.quality === quality);
+
+        return file
+          ? {
+              description: `${file.width} × ${file.height}`,
+              label: quality.toUpperCase(),
+              value: quality,
+            }
+          : null;
+      })
+      .filter((option): option is DownloadOption => option !== null);
+  }, [src]);
+
+  const defaultSize = downloadOptions[0]?.value;
+  const [selectedSize, setSelectedSize] = useState(defaultSize);
   const showThanksDialog = useThanksDialog((s) => s.showThanksDialog);
 
   useEffect(() => {
     setSelectedSize(defaultSize);
-  }, [defaultSize]);
+  }, [defaultSize, mediaId]);
 
   const openThanks = () => {
     const section = Array.isArray(src) ? "videoSection" : "photoSection";
     showThanksDialog(section, null);
   };
 
-  const photoDropdownItems = [
-    {
-      label: "Original (full resolution)",
-      value: "Original (full resolution)",
-      onclick: () => setSelectedSize("Original (full resolution)"),
-    },
-    {
-      label: "Large",
-      value: "Large",
-      onclick: () => setSelectedSize("Large"),
-    },
-    {
-      label: "Portrait",
-      value: "Portrait",
-      onclick: () => setSelectedSize("Portrait"),
-    },
-    {
-      label: "Landscape",
-      value: "Landscape",
-      onclick: () => setSelectedSize("Landscape"),
-    },
-  ];
-
-  let videoDropdownItems: {
-    label: string;
-    value: string;
-    onclick: () => void;
-  }[] = [];
-
-  if (Array.isArray(src)) {
-    const qualities = ["uhd", "hd"];
-    videoDropdownItems = qualities
-      .map((q) => {
-        const file = src.find((v) => v.quality === q);
-        if (!file) return null;
-        return {
-          label: `${q.toUpperCase()} ${file.width} X ${file.height}`,
-          value: q,
-          onclick: () => setSelectedSize(q),
-        };
-      })
-      .filter(Boolean) as {
-      label: string;
-      value: string;
-      onclick: () => void;
-    }[];
-  }
-
-  const downloadImage = async () => {
+  const handleDownloadClick = () => {
     if (!src || !selectedSize) return;
-    let Url = "";
-    const size = selectedSize.toLowerCase();
+
+    let url = "";
 
     if (Array.isArray(src)) {
-      const file = src.find((v) => v.quality === size);
-      if (file) Url = file.link;
+      url = src.find((file) => file.quality === selectedSize)?.link ?? "";
     } else {
-      if (size === "original (full resolution)") {
-        Url = src.original;
-      } else if (size === "large") {
-        Url = src.large;
-      } else if (size === "portrait") {
-        Url = src.portrait;
-      } else if (size === "landscape") {
-        Url = src.landscape;
-      } else {
-        Url = src.original;
-      }
+      url =
+        src[selectedSize as keyof NonNullable<PhotoURLsTypes>] ?? src.original;
     }
 
+    if (!url) return;
+
     handleDownload({
-      url: Url,
+      url,
       filename: createDownloadFilename({
         id: mediaId,
         creatorName,
@@ -114,45 +89,52 @@ const DownloadMenu = ({
     });
   };
 
-  const dropdownItems = Array.isArray(src)
-    ? videoDropdownItems
-    : photoDropdownItems;
-
   return (
-    <div ref={ref} className="relative z-30 flex items-center">
+    <div className="w-full min-w-65 space-y-3">
+      <div className="space-y-2">
+        <p className="text-sm font-semibold text-gray-700">Choose a size</p>
+        <RadioGroup
+          aria-label="Choose a download size"
+          className="gap-0 rounded-xl border border-gray-200"
+          name={`download-size-${mediaId}`}
+          onValueChange={setSelectedSize}
+          value={selectedSize}
+        >
+          {downloadOptions.map(({ description, label, value }) => {
+            const isSelected = selectedSize === value;
+
+            return (
+              <label
+                className={`relative -mx-px flex cursor-pointer items-center justify-between px-4 py-3 text-left first:rounded-t-xl last:rounded-b-xl ${
+                  isSelected
+                    ? "z-10 scale-[1.04] rounded-xl border-2 border-green-400 bg-green-100 px-[15px] py-[11px]"
+                    : "border-b border-gray-200 last:border-b-0"
+                }`}
+                key={value}
+              >
+                <span>
+                  <span className="block text-xs font-semibold text-gray-800">
+                    {label}
+                  </span>
+                  <span className="block text-xs text-gray-500">
+                    {description}
+                  </span>
+                </span>
+                <RadioGroupItem value={value} />
+              </label>
+            );
+          })}
+        </RadioGroup>
+      </div>
       <button
-        onClick={() => downloadImage()}
-        className="cursor-pointer rounded-l-lg bg-green-500 px-4 py-2 font-semibold text-white hover:bg-green-600"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-green-500 px-4 py-2 font-semibold text-white transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:bg-gray-300"
+        disabled={!src || !selectedSize}
+        onClick={handleDownloadClick}
+        type="button"
       >
+        <Download aria-hidden="true" className="size-4" />
         Free Download
       </button>
-      <button
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex cursor-pointer items-center justify-center rounded-r-lg bg-green-500 p-2 transition-colors ${isOpen && "bg-green-600"}`}
-      >
-        <ChevronDown
-          className={`text-white transition-transform ${isOpen && "rotate-180"}`}
-        />
-      </button>
-      <div className="absolute top-full left-0 pt-2">
-        <ul
-          className={`z-10 w-70 space-y-2 rounded-2xl bg-white p-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] transition-all ${isOpen ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"}`}
-        >
-          <span className="flex w-full items-center rounded-md p-2 font-semibold text-gray-700">
-            Choose a size
-          </span>
-          {dropdownItems.map(({ label, value, onclick }) => (
-            <li
-              key={label}
-              onClick={onclick}
-              className={`flex w-full cursor-pointer items-center justify-between rounded-md p-2 ${selectedSize === value && "bg-gray-100 font-semibold"}`}
-            >
-              <span>{label}</span>
-              {selectedSize === value && <Check className="text-green-600" />}
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 };

@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     try {
       const before = Date.now();
       const response = await axios.get(
-        `https://api.pexels.com/videos/popular?page=${pageParam}&per_page=10`,
+        `https://api.pexels.com/videos/popular?page=${pageParam}&per_page=30`,
         {
           headers: {
             Authorization: process.env.PEXELS_API_KEY,
