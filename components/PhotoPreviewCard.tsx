@@ -30,11 +30,11 @@ const PhotoPreviewCard = ({
     <>
       <div
         onClick={onClick}
-        className="group relative w-full overflow-hidden rounded-xl transition-transform hover:scale-98 lg:rounded-2xl"
+        className="group relative w-full overflow-hidden rounded-xl lg:rounded-2xl"
         style={{ aspectRatio: photo.width / photo.height }}
       >
         <Image
-          className="z-0 h-full w-full object-cover"
+          className="z-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
           src={photo.large}
           width={photo.width}
           height={photo.height}

@@ -26,6 +26,30 @@ export function createDownloadFilename({
   return `pixory-${id}-${safeCreatorName}.${isVideo ? "mp4" : "jpg"}`;
 }
 
+function getServerFilename(contentDisposition: string | null) {
+  if (!contentDisposition) return undefined;
+
+  const encodedFilenameMatch = contentDisposition.match(
+    /filename\*=(?:UTF-8'[^']*')?([^;]+)/i
+  );
+  const filenameMatch = contentDisposition.match(
+    /filename=(?:"([^"]+)"|([^;\s]+))/i
+  );
+  let filename = filenameMatch?.[1] || filenameMatch?.[2];
+
+  if (encodedFilenameMatch) {
+    try {
+      filename = decodeURIComponent(encodedFilenameMatch[1]);
+    } catch {
+      filename = encodedFilenameMatch[1];
+    }
+  }
+
+  return (
+    filename?.replace(/[<>:"/\\|?*\u0000-\u001F]/g, "-").trim() || undefined
+  );
+}
+
 export async function handleDownload({
   url,
   filename,
@@ -41,7 +65,10 @@ export async function handleDownload({
 
   const link = document.createElement("a");
   link.href = dataURL;
-  link.download = filename || "pixory-download";
+  link.download =
+    getServerFilename(data.headers.get("content-disposition")) ||
+    filename ||
+    "pixory-download";
   document.body.appendChild(link);
   link.click();
   onStart?.();

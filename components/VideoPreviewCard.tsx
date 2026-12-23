@@ -54,11 +54,11 @@ const VideoPreviewCard = ({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onClick={onClick}
-        className={`group relative ${videoAspect ? "aspect-[9/14]" : "aspect-video"} overflow-hidden rounded-xl transition-transform hover:scale-98 lg:rounded-2xl`}
+        className={`group relative ${videoAspect ? "aspect-[9/14]" : "aspect-video"} overflow-hidden rounded-xl lg:rounded-2xl`}
       >
         <Image
           src={video.image}
-          className={`absolute top-0 left-0 h-full w-full object-cover transition-opacity duration-300 ${isHovered ? "opacity-0" : "opacity-100"}`}
+          className={`absolute top-0 left-0 h-full w-full object-cover transition-[opacity,transform] duration-300 group-hover:scale-103 ${isHovered ? "opacity-0" : "opacity-100"}`}
           width={video.width}
           height={video.height}
           alt="video preview"
@@ -70,7 +70,7 @@ const VideoPreviewCard = ({
           src={video.videoFiles[0].link}
           muted
           playsInline
-          className={`absolute top-0 left-0 h-full w-full object-cover transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
+          className={`absolute top-0 left-0 h-full w-full object-cover transition-[opacity,transform] duration-300 group-hover:scale-103 ${isHovered ? "opacity-100" : "opacity-0"}`}
         />
 
         {/* Overlay */}
