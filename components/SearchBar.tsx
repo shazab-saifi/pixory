@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { useRef, useState, useCallback, useMemo, useEffect } from "react";
-import { cn, isTouchDevice } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { MediaType } from "@/lib/types";
 import RecentSearches from "./RecentSearches";
 import { toast } from "sonner";
@@ -54,6 +54,10 @@ const SearchBar = ({
       }
     };
     window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -138,15 +142,9 @@ const SearchBar = ({
       )}
     >
       <div
-        onMouseEnter={() => {
-          if (!isTouchDevice) setIsHovered(true);
-        }}
-        onMouseLeave={() => {
-          if (!isTouchDevice) setIsHovered(false);
-        }}
-        onClick={() => {
-          if (isTouchDevice) setIsHovered((prev) => !prev);
-        }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => setIsHovered((prev) => !prev)}
         className="relative flex flex-col"
       >
         <button
@@ -214,12 +212,7 @@ const SearchBar = ({
       <button
         type="button"
         onClick={handleOnClick}
-        className={cn(
-          "flex min-h-full cursor-pointer items-center rounded-lg p-3 text-neutral-400 shadow-none transition-colors sm:px-4.5 sm:py-3.5",
-          isTouchDevice
-            ? "active:bg-neutral-200 active:text-neutral-800"
-            : "hover:bg-neutral-200 hover:text-neutral-800"
-        )}
+        className="flex min-h-full cursor-pointer items-center rounded-lg p-3 text-neutral-400 shadow-none transition-colors hover:bg-neutral-200 hover:text-neutral-800 active:bg-neutral-200 active:text-neutral-800 sm:px-4.5 sm:py-3.5"
         aria-label="Search"
       >
         <Search size={20} className="opacity-80" />

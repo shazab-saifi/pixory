@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import Button from "./Button";
+import Button from "@/components/ui/button";
 import { Copy } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 

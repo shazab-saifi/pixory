@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import Button from "../Button";
+import Button from "@/components/ui/button";
 import clsx from "clsx";
 import { useState } from "react";
 

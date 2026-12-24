@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Button from "../Button";
+import Button from "@/components/ui/button";
 import { motion } from "motion/react";
 
 export const CampaignSection = () => {

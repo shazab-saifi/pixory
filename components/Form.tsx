@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff, LoaderCircle } from "lucide-react";
-import Button from "./Button";
+import Button from "@/components/ui/button";
 import { CredentialsTypes } from "@/lib/types";
 import { z } from "zod";
 import { FormSchema } from "@/lib/validation";

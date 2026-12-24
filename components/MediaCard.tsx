@@ -4,8 +4,8 @@ import DownloadMenu from "./DownloadMenu";
 import PhotoLinkCopy from "./PhotoLinkCopy";
 import { PhotoURLsTypes, VideoFile } from "@/lib/types";
 import { useOutside } from "@/hooks/useOutside";
-import CloseButton from "./CloseButton";
-import { Dialog } from "./Dialog";
+import CloseButton from "@/components/ui/close-button";
+import { Dialog } from "@/components/ui/dialog";
 
 const MediaCard = ({
   ownerName,
@@ -36,11 +36,7 @@ const MediaCard = ({
   return (
     <Dialog isOpen={isOpen} setIsOpen={setIsOpen}>
       <div
-        ref={
-          typeof window !== "undefined" && window.innerWidth >= 768
-            ? ref
-            : undefined
-        }
+        ref={ref}
         className="relative flex flex-col gap-4 rounded-2xl bg-white p-4 md:max-h-fit md:flex-row md:gap-6 lg:gap-8 xl:max-h-none"
       >
         <CloseButton handlerFn={() => setIsOpen(false)} />

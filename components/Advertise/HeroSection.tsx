@@ -11,7 +11,7 @@ import {
 } from "@/lib/import";
 import arrow from "@/public/arrow.svg";
 import { Rocket } from "lucide-react";
-import Button from "../Button";
+import Button from "@/components/ui/button";
 
 const HERO_IMAGES = [
   {

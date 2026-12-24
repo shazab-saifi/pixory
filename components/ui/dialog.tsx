@@ -49,8 +49,6 @@ export const Dialog = ({
     };
   }, [isOpen, setIsOpen]);
 
-  console.log(isOpen);
-
   return (
     <div className="max-w-3xl">
       <div

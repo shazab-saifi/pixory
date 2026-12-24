@@ -9,7 +9,7 @@ import { googleicon } from "@/lib/import";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { motion } from "motion/react";
-import StaggerText from "../stagger-text";
+import StaggerText from "@/components/ui/stagger-text";
 
 const SiginInForm = () => {
   const [googleProvider, setGoogleProvider] = useState<

@@ -3,12 +3,12 @@
 import { useThanksDialog } from "@/lib/store";
 import Image from "next/image";
 import Link from "next/link";
-import Button from "./Button";
+import Button from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { useOutside } from "@/hooks/useOutside";
 import { useCallback } from "react";
-import CloseButton from "./CloseButton";
+import CloseButton from "@/components/ui/close-button";
 
 type PropsType = {
   image: {

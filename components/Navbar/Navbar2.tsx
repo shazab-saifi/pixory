@@ -10,7 +10,6 @@ import Dropdown from "../Dropdown";
 import Navigation from "./Navigation";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { isTouchDevice } from "@/lib/utils";
 import { MediaType } from "@/lib/types";
 
 const Navbar2 = () => {
@@ -75,15 +74,9 @@ const Navbar2 = () => {
         <div className="fixed top-0 z-20 flex w-full items-center justify-center px-4">
           <div className="shadow-custom mt-2 inline-flex w-full items-center gap-2 rounded-xl bg-neutral-100 p-1">
             <div
-              onMouseEnter={() =>
-                isTouchDevice ? undefined : setIsHovered(true)
-              }
-              onMouseLeave={() =>
-                isTouchDevice ? undefined : setIsHovered(false)
-              }
-              onClick={() =>
-                isTouchDevice ? setIsHovered((prev) => !prev) : undefined
-              }
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              onClick={() => setIsHovered((prev) => !prev)}
               className="relative flex flex-col"
             >
               <button className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-3 hover:bg-neutral-200">
@@ -132,11 +125,7 @@ const Navbar2 = () => {
             </button>
             <button
               onClick={handleOnClick}
-              className={`flex min-h-full cursor-pointer items-center rounded-lg p-3 text-neutral-400 shadow-none transition-colors sm:px-4.5 sm:py-3.5 ${
-                isTouchDevice
-                  ? "active:bg-neutral-200 active:text-neutral-800"
-                  : "hover:bg-neutral-200 hover:text-neutral-800"
-              }`}
+              className="flex min-h-full cursor-pointer items-center rounded-lg p-3 text-neutral-400 shadow-none transition-colors hover:bg-neutral-200 hover:text-neutral-800 active:bg-neutral-200 active:text-neutral-800 sm:px-4.5 sm:py-3.5"
             >
               <Search size={20} />
             </button>

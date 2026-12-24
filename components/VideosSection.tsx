@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import VideoPreviewCard from "./VideoPreviewCard";
-import Spinner from "./Spinner";
+import Spinner from "@/components/ui/spinner";
 import { VideoData } from "@/lib/types";
 import useIntersection from "@/hooks/useIntersection";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -13,8 +13,8 @@ import MediaCard from "./MediaCard";
 import { useOverflowHidden } from "@/hooks/useOverflowHidden";
 import { findVideoFile } from "@/lib/utils";
 import ThanksDialog from "./ThanksDialog";
-import SkeletonLoading from "./SkeletonLoading";
-import Button from "./Button";
+import SkeletonLoading from "@/components/ui/skeleton-loading";
+import Button from "@/components/ui/button";
 
 const VideosSection = ({ query }: { query?: string }) => {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);

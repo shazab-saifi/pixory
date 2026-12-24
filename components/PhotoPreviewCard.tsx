@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Bookmark, Download } from "lucide-react";
-import Button from "./Button";
+import Button from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { createDownloadFilename, handleDownload } from "@/lib/utils";

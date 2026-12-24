@@ -1,4 +1,4 @@
-import Button from "../Button";
+import Button from "@/components/ui/button";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { LogOutIcon, User } from "lucide-react";

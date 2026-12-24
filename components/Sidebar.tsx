@@ -3,7 +3,7 @@ import React from "react";
 import { pixory } from "@/lib/import";
 import { Home, LogOut, Megaphone, Plus, User, X } from "lucide-react";
 import Link from "next/link";
-import Button from "./Button";
+import Button from "@/components/ui/button";
 import { signOut, useSession } from "next-auth/react";
 import { useOverflowHidden } from "@/hooks/useOverflowHidden";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Button from "./Button";
+import Button from "@/components/ui/button";
 import { ChevronsRight, CopyPlus, LoaderCircle } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
@@ -17,7 +17,7 @@ import { useRouter } from "next/navigation";
 import { fetchCollection } from "@/lib/utils";
 import { useOverflowHidden } from "@/hooks/useOverflowHidden";
 import { motion } from "motion/react";
-import CloseButton from "./CloseButton";
+import CloseButton from "@/components/ui/close-button";
 
 const MAX_COLLECTION_NAME_LENGTH = 16;
 
@@ -228,11 +228,7 @@ const BookmarkDialog = ({
         className="max-w-full px-4"
       >
         <div
-          ref={
-            typeof window !== "undefined" && window.innerWidth >= 768
-              ? ref
-              : undefined
-          }
+          ref={ref}
           className="relative flex min-w-[300px] flex-col items-center gap-8 rounded-4xl bg-white p-6 md:p-12"
         >
           <h1 className="text-2xl font-semibold md:text-3xl">

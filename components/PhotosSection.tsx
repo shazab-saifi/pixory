@@ -3,7 +3,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import PhotoPreviewCard from "./PhotoPreviewCard";
-import Spinner from "./Spinner";
+import Spinner from "@/components/ui/spinner";
 import Masonry from "react-masonry-css";
 import { PhotoType } from "@/lib/types";
 import useIntersection from "@/hooks/useIntersection";
@@ -12,12 +12,10 @@ import { useThanksDialog } from "@/lib/store";
 import MediaCard from "./MediaCard";
 import { useOverflowHidden } from "@/hooks/useOverflowHidden";
 import ThanksDialog from "./ThanksDialog";
-import SkeletonLoading from "./SkeletonLoading";
+import SkeletonLoading from "@/components/ui/skeleton-loading";
 
 const PhotosSection = ({ query }: { query?: string }) => {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const photoIdsRef = useRef<{ id: number }[]>([]);
-  const [uniquePhotos, setUniquePhotos] = useState<PhotoType[]>([]);
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoType | null>(null);
   const { activeThanksDialog, thanksDialogIn, dialogData } = useThanksDialog();
@@ -41,31 +39,22 @@ const PhotosSection = ({ query }: { query?: string }) => {
   });
 
   useEffect(() => {
-    photoIdsRef.current = [];
-    setUniquePhotos([]);
-  }, [query]);
-
-  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [query]);
 
-  useEffect(() => {
-    const newPhotos: PhotoType[] = [];
+  const uniquePhotos = useMemo(() => {
+    const photoIds = new Set<number>();
 
-    data?.pages.forEach((page) => {
-      page.data.photos.forEach((photo: PhotoType) => {
-        const alreadyExits = photoIdsRef.current.some((p) => p.id === photo.id);
+    return (
+      data?.pages.flatMap((page) =>
+        page.data.photos.filter((photo: PhotoType) => {
+          if (photoIds.has(photo.id)) return false;
 
-        if (!alreadyExits) {
-          photoIdsRef.current.push({ id: photo.id });
-          newPhotos.push(photo);
-        }
-      });
-    });
-
-    if (newPhotos.length > 0) {
-      setUniquePhotos((prev) => [...prev, ...newPhotos]);
-    }
+          photoIds.add(photo.id);
+          return true;
+        })
+      ) ?? []
+    );
   }, [data]);
 
   const MasonryGrid = useMemo(() => {
