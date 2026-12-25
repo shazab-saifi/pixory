@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16
-    container_name: pixorydb
+    container_name: pixory-db
     environment:
       POSTGRES_PASSWORD: mypixorydatabase
     volumes:
@@ -12,7 +12,7 @@ services:
       timeout: 5s
       retries: 5
 
-  pixory:
+  app:
     build:
       context: .
       dockerfile: dockerfile
@@ -44,6 +44,35 @@ services:
           path: bun.lock
         - action: rebuild
           path: prisma/
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/api/health').then(r => console.log(r.status)).catch(console.error)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    profiles: ["test"]
+    working_dir: /e2e
+    volumes: ["./e2e:/e2e"]
+    ports:
+      - "9323:9323"
+    environment:
+      BASE_URL: http://app:3000
+      PLAYWRIGHT_HTML_HOST: 0.0.0.0
+    depends_on:
+      app:
+        condition: service_healthy
+    ipc: host
+    command: sleep infinity
+    init: true
 
 volumes:
   pixorydbvolume:

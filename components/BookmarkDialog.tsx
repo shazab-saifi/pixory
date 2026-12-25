@@ -6,7 +6,7 @@ import { ChevronsRight, CopyPlus, LoaderCircle } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { queryClient } from "../lib/queryClient";
+import { queryClient } from "@/lib/queryClient";
 import {
   CreateCollectionSchema,
   MAX_COLLECTIONS_PER_USER,
